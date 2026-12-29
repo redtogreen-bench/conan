@@ -1,10 +1,8 @@
 name: Main Workflow
 
 on: push
-
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 
-    github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -44,8 +42,7 @@ jobs:
   set_python_versions:
     runs-on: ubuntu-latest
     outputs:
-      python_versions_linux: ${{ 
-        steps.set_versions.outputs.python_versions_linux }}
+      python_versions_linux: ${{ steps.set_versions.outputs.python_versions_linux }}
     steps:
     - name: Determine Python versions
       id: set_versions
@@ -62,8 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ${{ 
-          fromJson(needs.set_python_versions.outputs.python_versions_linux) }}
+        python-version: ${{ fromJson(needs.set_python_versions.outputs.python_versions_linux) }}
         test-type: [unittests, integration, functional]
         include:
         - test-type: unittests
@@ -85,8 +81,7 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ matrix.python-version }}-${{ 
-          hashFiles('**/requirements*.txt') }}
+        key: ${{ runner.os }}-pip-${{ matrix.python-version }}-${{ hashFiles('**/requirements*.txt') }}
 
     - name: Install dependencies
       run: |
