@@ -47,10 +47,9 @@ class ClientV2Router:
         route = self.routes.common_search_packages_revision \
             if ref.revision else self.routes.common_search_packages
         url = _format_ref(route, ref)
-
-        params = {"list_only": list_only}
-        query = "?%s" % urlencode(params)
-        return self.base_url + url + query
+        if list_only:
+            url += "?list_only=True"
+        return self.base_url + url
 
     def common_authenticate(self):
         return self.base_url + self.routes.common_authenticate
